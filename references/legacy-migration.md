@@ -20,6 +20,13 @@ Many existing screens predate the IKHLAS Design System (IDS) components. **Rule:
 | USP tiles | Radius 4 | Radius 12 |
 | Secondary tab active label | Secondary Teal | Primary Teal |
 | Local text styles | "16px Title Medium" (100% line height), H2 with 36px line height | Canonical styles in [typography.md](typography.md) |
+| MMB success | `#059669` | Green `#067E41` |
+| MMB warning | `#D97706` | Dark Gold `#D97F00` on the warning notice |
+| MMB error | `#AD1C29` | Red `#DC3224` |
+| MMB muted text | `#6E6D71`, `#D0D0D1` | Grey 600 `#75767A`, Grey 300 `#E0E0E0` |
+| MMB display type | 72px, 28px, 10px overline, weight 700 | H1–Caption, Regular 400 and Medium 500 |
+| MMB page width | Container 1280 | Content max 1024 |
+| MMB text field | Radius 12, teal focus ring | Radius 4, Focus Purple `#4B4FA6` |
 
 ## Open items (defaults applied)
 

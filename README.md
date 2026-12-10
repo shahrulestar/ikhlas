@@ -77,6 +77,7 @@ No app codebase is required. Install by cloning the repo or uploading the Markdo
 | Lists, settings groups, separators | [references/patterns/lists.md](references/patterns/lists.md) |
 | Forms | [references/patterns/forms.md](references/patterns/forms.md) |
 | Empty states | [references/patterns/empty-states.md](references/patterns/empty-states.md) |
+| Umrah Manage My Booking | [references/patterns/umrah-manage-booking.md](references/patterns/umrah-manage-booking.md) |
 
 ### Examples
 

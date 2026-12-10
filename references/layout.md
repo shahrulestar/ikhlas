@@ -161,6 +161,24 @@ Overlay behaviour: [components/overlays.md](components/overlays.md). Form valida
 - Content starts 40 below the tab strip.
 - Empty state: promotional action_card for the selected product, then "End of the section" ([patterns/empty-states.md](patterns/empty-states.md)).
 
+### Umrah Manage My Booking
+
+Web page. Section order, token remap, and states: [patterns/umrah-manage-booking.md](patterns/umrah-manage-booking.md).
+
+```
+web header
+H2 "Manage My Booking"
+status chip + booking summary card
+journey rows
+guest rows
+travel document rows
+payment progress
+one primary CTA in the summary (desktop) or sticky footer (mobile)
+site footer (web) or "End of the section" (app)
+```
+
+Do not invent booking fields, journey stages, document types, or payment steps. The export does not name them.
+
 ## Responsive layout
 
 Mobile-first. Mobile and tablet grids come from the design system; desktop values come from the web frames (1440 wide, 1024 content column, 1248 banners).
@@ -217,6 +235,7 @@ Keep mobile compact; add space only when there is room.
 | Checkout | Single column + sticky footer | Single column max 600 + sticky footer | Form (7 col) + sticky summary panel (5 col) holding total and CTA |
 | Detail page | Image → chips → CTA → body stacked | Same, max 600 centred | Media (7 col) + info card with chips and CTA (5 col, sticky) |
 | Activity listing | Tab strip scrolls horizontally | Tab strip fits, cards 2 per row | Tabs left-aligned, cards 2–3 per row |
+| Umrah Manage My Booking | Stacked cards + sticky footer | Stacked, max 600 | Details (7 col) + sticky summary with the CTA (5 col) |
 | Calendar | Calendar, then event list below | Same, max 600 | Calendar grid (7 col) + selected-day list (5 col) |
 | Tabs (secondary strip) | Scrolls horizontally | Fits width if possible | Fits, left-aligned, no scroll |
 

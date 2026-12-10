@@ -35,6 +35,7 @@ Task Progress:
 | Zakat checkout + calculator | [layout.md#zakat-checkout--calculator](references/layout.md#zakat-checkout--calculator) | checkout form (no top nav), secondary "Calculate your zakat" under Year, type from checkout dropdown only, right sheet 560–720px (desktop) / bottom sheet (mobile), stacked form + result card |
 | Settings / Account | [layout.md#settings--account](references/layout.md#settings--account) | account header card, settings groups, tertiary "Log out" |
 | Activity | [layout.md#activity-listing](references/layout.md#activity-listing) | secondary tab strip, activity detail cards, promotional empty state |
+| Umrah Manage My Booking | [layout.md#umrah-manage-my-booking](references/layout.md#umrah-manage-my-booking) | status chip, activity detail cards, list rows, one primary CTA. Load [umrah-manage-booking.md](references/patterns/umrah-manage-booking.md). Do not invent fields the export does not name |
 
 ### Flutter branch
 

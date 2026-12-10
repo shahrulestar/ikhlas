@@ -6,8 +6,9 @@ description: >-
   typography rules. Use when building IKHLAS app screens (Flutter mobile or
   Next.js web), auditing UI consistency, generating flat-scene illustrations
   (Dua, Dhikr, category art), or when the user mentions IKHLAS, IKH, IDS, or
-  IKHLAS App UI Styles. Load references/illustrations.md before creating or
-  extending an illustration set.
+  IKHLAS App UI Styles, or Umrah Manage My Booking (MMB). Load
+  references/illustrations.md before creating or extending an illustration set.
+  Load references/patterns/umrah-manage-booking.md before building that page.
 references:
   - tokens
   - colors
@@ -34,6 +35,7 @@ references:
   - patterns/empty-states
   - patterns/lists
   - patterns/forms
+  - patterns/umrah-manage-booking
   - illustrations
 ---
 
@@ -49,6 +51,7 @@ Load when the user mentions:
 - Flutter ThemeData / ThemeExtension for IKHLAS
 - Next.js / Tailwind styling for IKHLAS web
 - Flat scene illustrations, Dua or Dhikr category art, or generating more illustrations in the same style
+- Umrah Manage My Booking, MMB — load [references/patterns/umrah-manage-booking.md](references/patterns/umrah-manage-booking.md)
 
 ## Quick start
 
@@ -128,6 +131,7 @@ See [references/nextjs.md](references/nextjs.md) for CSS vars + Tailwind v4 them
 | settings group, prayer_time_heading, inbox rows | [references/patterns/lists.md](references/patterns/lists.md) |
 | form layout, validation | [references/patterns/forms.md](references/patterns/forms.md) |
 | loading, offline, empty, error, permission states | [references/patterns/states.md](references/patterns/states.md) |
+| Umrah Manage My Booking | [references/patterns/umrah-manage-booking.md](references/patterns/umrah-manage-booking.md) |
 
 ## UI audit checklist
 
