@@ -2,6 +2,8 @@
 
 Design system component sets: `button`, `button_link`.
 
+**In Figma:** use `button` `state` = `default`, `pressed` or `icon` only; `old`, `old_2` and `old_3` are legacy. For `button_link` use `primary` or `secondary`, never `old`, `old previous` or `primary previous`. See [figma.md](../figma.md#component-map).
+
 ## button
 
 Properties: `type` = primary | secondary | tertiary | disabled; `state` = default | pressed | icon (+ hover on web).

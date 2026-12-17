@@ -38,6 +38,8 @@ These were not fully settled in the design files. The skill uses the defaults be
 4. **Text field focus colour** — keep Focus Purple `#4B4FA6` as defined in the Text Field component.
 5. **Bottom sheet radius** — top corners 12 (no official IDS sheet component yet).
 6. **Web header height** — 66px header bar; an optional top bar makes the sticky group 106px.
+7. **Arabic font** — `Arabic Text` uses Arabic Typesetting, which isn't available on the web or on most Macs. Until a designer picks a web font, prototypes and web builds fall back to the system Arabic font (`font-family: "Arabic Typesetting", serif`). Flag it in handoffs.
+8. **Disabled button contrast** — white on Grey 300 `#E0E0E0` is about 1.3:1. WCAG exempts disabled controls, so the IDS value stays, but it is flagged for the designer. Never use it for an enabled control.
 
 When a default changes, update this list and the affected reference file in the same edit.
 

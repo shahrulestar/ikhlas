@@ -2,6 +2,8 @@
 
 Single-line and multi-line inputs plus the form controls used with them. Layout rules: [patterns/forms.md](../patterns/forms.md).
 
+**In Figma:** text fields are separate components, not one set: `SingleLine/Primary/…` (`Activated`, `Focus`, `Hover`, `Disabled`, `Error Active`, `Error Inactive`, `WithIcon`, `WithAction`) and `MultiLine/Primary/…` (`Normal`, `Focus`). Phone, password, dropdown, stepper, checkbox and radio are not in the library; build them from this spec. See [figma.md](../figma.md#component-map).
+
 ## Anatomy (single line)
 
 | Property | Value |

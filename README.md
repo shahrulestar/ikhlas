@@ -45,6 +45,7 @@ No app codebase is required. See [Installation](#installation) for copy-paste se
 | [references/layout.md](references/layout.md) | Screen anatomy, screen recipes, web grid, asset sizes |
 | [references/illustrations.md](references/illustrations.md) | Flat scene illustration style, palette, motifs, and prompt so new category art stays consistent |
 | [references/legacy-migration.md](references/legacy-migration.md) | Legacy → IDS map and open items with defaults |
+| [references/sample-content.md](references/sample-content.md) | Realistic English and Malay copy for mockups and prototypes |
 
 ### Platform guides
 
@@ -52,6 +53,8 @@ No app codebase is required. See [Installation](#installation) for copy-paste se
 |----------|-------|-----------|
 | Mobile app | Flutter | [references/flutter.md](references/flutter.md) |
 | Web | Next.js + Tailwind v4 | [references/nextjs.md](references/nextjs.md) |
+| Figma design | Figma MCP server | [references/figma.md](references/figma.md) |
+| HTML prototype / artifact | Plain HTML + CSS | [references/prototype.md](references/prototype.md) |
 
 ### Components
 
@@ -84,27 +87,40 @@ No app codebase is required. See [Installation](#installation) for copy-paste se
 | Doc | Description |
 |-----|-------------|
 | [examples/implementations.md](examples/implementations.md) | Before/after token mapping for common components |
+| [examples/eval-prompts.md](examples/eval-prompts.md) | Test prompts and pass checks to run after changing the skill |
 
 ---
 
 ## Installation
 
-The skill is plain Markdown on the `main` branch. Pick **one** of the options below — every block is ready to copy and paste. HTTPS is used so no SSH key is needed.
+The skill is a plain Markdown folder named `ikhlas-app-ui`. Setup is the same for every agent:
 
-> After installing, **start a new agent session** so the skill is picked up.
+1. **Put the folder where your agent looks for skills.** The table below gives each agent's folder and copy-paste command.
+2. **Start a new agent session** so the agent sees the skill.
+3. **Check it works** with the test prompt in [Verify install](#verify-install).
 
-### Quick pick
+Every command uses HTTPS, so you don't need an SSH key. Commands are for macOS, Linux and Git Bash on Windows.
 
-| You use | Jump to |
-|---------|---------|
-| Not sure / want the agent to do it | [Option A — paste a prompt](#option-a--paste-a-prompt-into-your-agent) |
-| Claude Code | [Claude Code](#claude-code) |
-| Cursor | [Cursor](#cursor) |
-| OpenAI Codex CLI | [Codex CLI](#codex-cli) |
-| Several agents on one machine | [All agents at once](#all-agents-at-once) |
-| Gemini CLI, Copilot, Windsurf, others | [Agents without skill folders](#agents-without-skill-folders) |
-| Whole team, inside an app repo | [Project install (submodule)](#project-install-git-submodule) |
-| No git | [Manual download](#manual-download-no-git) |
+### Setup by agent
+
+| Agent | Skill folder | Loads by itself? | Setup |
+|-------|--------------|------------------|-------|
+| Claude Code (CLI, desktop, IDE) | `~/.claude/skills/ikhlas-app-ui` | Yes | [Claude Code](#claude-code) |
+| Claude app (claude.ai, desktop, mobile) | Uploaded as a ZIP | Yes | [Claude app](#claude-app-claudeai) |
+| Cursor | `~/.cursor/skills/ikhlas-app-ui` | Yes | [Cursor](#cursor) |
+| OpenAI Codex CLI | `~/.codex/skills/ikhlas-app-ui` | Yes, in recent versions | [Codex CLI](#codex-cli) |
+| Gemini CLI, GitHub Copilot, Windsurf, Cline, Aider | `.agents/skills/ikhlas-app-ui` in your app repo | No: add a pointer to its instructions file | [Agents without skill folders](#agents-without-skill-folders) |
+| Chat-only tools (no file access) | None | No: attach `SKILL.md` | [Agents without skill folders](#agents-without-skill-folders) |
+
+Other ways to install:
+
+| Situation | Go to |
+|-----------|-------|
+| You want the agent to install it for you | [Option A: paste a prompt](#option-a--paste-a-prompt-into-your-agent) |
+| You use several agents on one machine | [All agents at once](#all-agents-at-once) |
+| The whole team should get it inside an app repo | [Project install (submodule)](#project-install-git-submodule) |
+| You don't have git | [Manual download](#manual-download-no-git) |
+| You design in Figma with the agent | [Figma (optional)](#figma-optional) |
 
 ---
 
@@ -143,6 +159,17 @@ Project only (run from your app repo root, then commit `.claude/skills/`):
 ```bash
 mkdir -p .claude/skills && git clone https://github.com/shahrulestar/ikhlas.git .claude/skills/ikhlas-app-ui
 ```
+
+### Claude app (claude.ai)
+
+Use this for the Claude web, desktop or mobile app. Skills must be turned on for your account (Settings → Capabilities).
+
+1. Download the ZIP: https://github.com/shahrulestar/ikhlas/archive/refs/heads/main.zip
+2. Extract it and rename the folder from `ikhlas-main` to `ikhlas-app-ui`, then zip that folder again. `SKILL.md` must sit directly inside `ikhlas-app-ui/`.
+3. In Claude, go to **Settings → Capabilities → Skills**, upload the ZIP and switch the skill on.
+4. Start a new chat.
+
+To update, upload a fresh ZIP the same way.
 
 ### Cursor
 
@@ -232,6 +259,13 @@ Or from the terminal (Claude Code path shown — change it for your agent):
 mkdir -p ~/.claude/skills && curl -L https://github.com/shahrulestar/ikhlas/archive/refs/heads/main.tar.gz | tar -xz -C ~/.claude/skills && mv ~/.claude/skills/ikhlas-main ~/.claude/skills/ikhlas-app-ui
 ```
 
+### Figma (optional)
+
+To design screens in Figma or audit a Figma frame, connect the **Figma MCP server** to your agent as well (Claude Code, Cursor, Codex and the Claude app all support it). The skill then supplies the IKHLAS values and [references/figma.md](references/figma.md) tells the agent how to find the library components and styles by name.
+
+- Paste the Figma file link into the chat at the start of each session.
+- Never save a Figma link, file key or node ID in this repo or in the skill folder.
+
 ---
 
 ### Verify install
@@ -288,7 +322,9 @@ Run it from your local clone of this repo; repeat with `~/.cursor/skills` or `~/
 
 ### Prototypes (optional)
 
-HTML zakat prototypes are **not** part of the skill install. They live on the separate `prototypes` branch:
+To build a new prototype, ask the agent to use [references/prototype.md](references/prototype.md): it has a copy-paste token block, helper classes and a state switcher.
+
+The older HTML zakat prototypes are **not** part of the skill install. They live on the separate `prototypes` branch:
 
 ```bash
 git clone -b prototypes https://github.com/shahrulestar/ikhlas.git ikhlas-prototypes
@@ -298,7 +334,7 @@ git clone -b prototypes https://github.com/shahrulestar/ikhlas.git ikhlas-protot
 cd ikhlas-prototypes/prototypes && python3 -m http.server 8765
 ```
 
-Use prototypes for visual reference only — implement screens from `references/` and `playbook.md`.
+Use them for visual reference only — implement screens from `references/` and `playbook.md`. Their hand-copied `:root` blocks should be replaced with the one in `references/prototype.md` when next edited.
 
 ---
 
@@ -312,6 +348,10 @@ Use the ikhlas-app-ui skill to implement this action_card in Flutter
 
 ```text
 Use ikhlas-app-ui to build this IKHLAS web header in Next.js
+```
+
+```text
+Use ikhlas-app-ui to design the Zakat payment screen in Figma (link pasted in chat)
 ```
 
 **Trigger terms:** IKHLAS, IKH, IDS, Ikhlas App, ikhlas.com web, IKHLAS App UI Styles.
@@ -417,6 +457,9 @@ See [references/nextjs.md](references/nextjs.md) for CSS vars, Tailwind v4 `@the
 | Implement a screen | [playbook.md](playbook.md) |
 | UI consistency audit | [playbook.md](playbook.md) |
 | Refresh tokens | [playbook.md](playbook.md) |
+| Design a screen in Figma | [playbook.md](playbook.md#design-a-screen-in-figma) |
+| Build an HTML prototype | [playbook.md](playbook.md#build-an-html-prototype) |
+| Audit a Figma frame | [playbook.md](playbook.md#figma-audit) |
 | Brand / UX rules | [design.md](design.md) |
 
 ---
@@ -430,7 +473,8 @@ ikhlas/
 ├── design.md                 ← Brand principles, do/don't, accessibility
 ├── playbook.md               ← Implement screen, UI audit, token refresh
 ├── examples/
-│   └── implementations.md    ← Before/after design → code samples
+│   ├── implementations.md    ← Before/after design → code samples
+│   └── eval-prompts.md       ← Test prompts to run after skill changes
 └── references/
     ├── tokens.md             ← Master token index (Flutter + Next.js)
     ├── colors.md             ← Full color palette, notice sets, deprecated values
@@ -442,6 +486,9 @@ ikhlas/
     ├── legacy-migration.md   ← Legacy → IDS map, open items
     ├── flutter.md            ← ThemeExtension, spacing, widgets
     ├── nextjs.md             ← CSS vars, Tailwind v4 @theme, fonts
+    ├── figma.md              ← Figma library map, build rules, library gaps
+    ├── prototype.md          ← HTML prototype token block and helper classes
+    ├── sample-content.md     ← Realistic English / Malay sample copy
     ├── components/
     │   ├── buttons.md
     │   ├── cards.md

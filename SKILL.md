@@ -9,6 +9,8 @@ description: >-
   IKHLAS App UI Styles, or Umrah Manage My Booking (MMB). Load
   references/illustrations.md before creating or extending an illustration set.
   Load references/patterns/umrah-manage-booking.md before building that page.
+  Also use when designing IKHLAS screens in Figma, auditing a Figma frame,
+  or building an HTML prototype, mockup, clickable flow or artifact.
 references:
   - tokens
   - colors
@@ -37,11 +39,14 @@ references:
   - patterns/forms
   - patterns/umrah-manage-booking
   - illustrations
+  - figma
+  - prototype
+  - sample-content
 ---
 
 # IKHLAS App UI Design System
 
-AI agent skill for **Flutter (mobile)** and **Next.js (web)**. Same design language, same tokens. Load `SKILL.md` at session start or when the user names this skill explicitly.
+AI agent skill for **Flutter (mobile)**, **Next.js (web)**, **Figma** designs and **HTML prototypes**. Same design language, same tokens. Load `SKILL.md` at session start or when the user names this skill explicitly.
 
 ## When to load
 
@@ -51,17 +56,19 @@ Load when the user mentions:
 - Flutter ThemeData / ThemeExtension for IKHLAS
 - Next.js / Tailwind styling for IKHLAS web
 - Flat scene illustrations, Dua or Dhikr category art, or generating more illustrations in the same style
+- Designing or auditing IKHLAS screens in Figma — load [references/figma.md](references/figma.md)
+- HTML prototypes, mockups, clickable flows or artifacts — load [references/prototype.md](references/prototype.md)
 - Umrah Manage My Booking, MMB — load [references/patterns/umrah-manage-booking.md](references/patterns/umrah-manage-booking.md)
 
 ## Quick start
 
 Installation: see [README.md#installation](README.md#installation). This is a Markdown-only skill package — no scripts or runtime required.
 
-1. Identify platform: **Flutter** → [references/flutter.md](references/flutter.md); **Next.js** → [references/nextjs.md](references/nextjs.md)
+1. Identify the target: **Flutter** → [references/flutter.md](references/flutter.md); **Next.js** → [references/nextjs.md](references/nextjs.md); **Figma** → [references/figma.md](references/figma.md); **HTML prototype** → [references/prototype.md](references/prototype.md)
 2. Resolve tokens from [references/tokens.md](references/tokens.md) — never use magic numbers
 3. Pick the screen recipe in [references/layout.md](references/layout.md) (Home, landing, detail, checkout, settings, activity)
 4. Look up component specs in [references/components/](references/components/) before building from scratch
-5. Design every required state from [references/patterns/states.md](references/patterns/states.md)
+5. Design every required state from [references/patterns/states.md](references/patterns/states.md), with real copy from [references/sample-content.md](references/sample-content.md)
 6. Reuse existing project components before creating new ones
 7. Validate against [playbook.md](playbook.md) audit checklist
 
@@ -73,7 +80,7 @@ Installation: see [README.md#installation](README.md#installation). This is a Ma
 4. **Radius:** Buttons, cards, notices, dialogs and sheets use **12px** (IKHLAS-3640); text fields 4px; chips 24px. See [references/radius-shadows.md](references/radius-shadows.md).
 5. **Elevation:** No shadows — flat fills, 1px Grey 200 borders, 50% black overlay for modals.
 6. **Responsive:** Mobile-first. Mobile 4 col / tablet 8 col (≥768) / desktop 12 col with 1024 container (≥1024). Carousels become grids and bottom sheets become dialogs from tablet up; cap widths instead of stretching. See [references/layout.md](references/layout.md#responsive-layout).
-6. **Platform mapping:** Every token has Flutter + Next.js equivalents in [references/tokens.md](references/tokens.md).
+7. **Platform mapping:** Every token has Flutter + Next.js equivalents in [references/tokens.md](references/tokens.md).
 
 ## IDS wins over legacy screens
 
@@ -113,6 +120,19 @@ See [references/flutter.md](references/flutter.md) for ThemeExtension setup.
 
 See [references/nextjs.md](references/nextjs.md) for CSS vars + Tailwind v4 theme.
 
+### Figma branch
+
+1. Load the Figma skills first (`figma-use`, plus `figma-generate-design` for screens). This skill supplies the IKHLAS values.
+2. The user pastes the file link in chat. Find components, styles and variables **by name** with `search_design_system`.
+3. Use instances, colour and text styles, and `Spacing/space{N}` variables. Never use `old*` or `[OLD]` variants.
+4. One frame per required state, named `screen / state`.
+
+See [references/figma.md](references/figma.md) for the library map, build rules and prototype transitions.
+
+### Prototype branch
+
+Paste the token block from [references/prototype.md](references/prototype.md) unchanged, then build with `--ikh-*` variables and the `.ikh-*` helper classes only. Add the state switcher and copy from [references/sample-content.md](references/sample-content.md).
+
 ## Component lookup
 
 | Component | Reference |
@@ -144,13 +164,14 @@ Copy from [playbook.md](playbook.md#ui-consistency-audit). Fail if:
 - 10px spacing used instead of space8/space12
 - Missing loading / empty / offline / error state
 - Scrolling screen without "End of the section" footer
+- Figma: detached instances, fills or text not using styles, legacy variants — see [playbook.md](playbook.md#figma-audit)
 
 ## Token refresh
 
 When the design system updates:
 1. Diff new token values against [references/tokens.md](references/tokens.md)
 2. Update affected reference files and [references/legacy-migration.md](references/legacy-migration.md)
-3. Never store design-tool URLs, file keys, node IDs or component keys in this repo — refer to components and screens by name
+3. **Never store** design-tool links in this repo: no Figma URLs, file keys, node IDs, component, component set or library keys — not in references, examples, commit messages or notes. Refer to libraries, components and screens by name. The user pastes the link into chat each session
 4. Keep SKILL.md under 500 lines
 
 ## Illustrations
@@ -161,6 +182,8 @@ Before generating or adding a category illustration, load [references/illustrati
 
 - Brand & UX principles: [design.md](design.md)
 - Flat scene illustrations: [references/illustrations.md](references/illustrations.md)
+- Figma: [references/figma.md](references/figma.md) · HTML prototypes: [references/prototype.md](references/prototype.md) · Sample copy: [references/sample-content.md](references/sample-content.md)
 - Task recipes: [playbook.md](playbook.md)
+- Test prompts after skill changes: [examples/eval-prompts.md](examples/eval-prompts.md)
 - Code examples: [examples/implementations.md](examples/implementations.md)
 - Full docs index: [README.md](README.md)

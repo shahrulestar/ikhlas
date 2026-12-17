@@ -7,7 +7,7 @@ Task recipes for agents using the ikhlas-app-ui skill.
 ### Prerequisites
 
 - Read relevant component and pattern references before writing code
-- Confirm platform: Flutter or Next.js
+- Confirm target: Flutter, Next.js, Figma or HTML prototype
 
 ### Steps
 
@@ -83,6 +83,69 @@ Report findings as:
 - **Critical:** Breaks design system (wrong token, wrong font, Secondary Teal or `#00938F` CTA, wrong error red, missing required state)
 - **Legacy:** Matches an older screen value listed in legacy-migration.md — migrate to IDS
 - **Suggestion:** Minor deviation (e.g. space12 vs space16 in low-impact area, radius-only differences)
+
+---
+
+## Design a screen in Figma
+
+Load the `figma-use` and `figma-generate-design` skills first, then [references/figma.md](references/figma.md). The user pastes the file link in chat; never save it in this repo.
+
+```
+Task Progress:
+- [ ] Pick the screen recipe in references/layout.md
+- [ ] Find each component by name in "IKHLAS App UI Styles" (search_design_system); note any from WIP libraries
+- [ ] Create a 390 × 844 frame (web: 1440 wide) on the page the user named
+- [ ] Auto-layout every container; bind padding and gap to Spacing/space{N}
+- [ ] Fills use colour styles, text uses text styles; raw hex only for the "no style" list
+- [ ] Use library instances; never detach; never use old* / [OLD] variants
+- [ ] Build missing components from references/components/* and name the frame after the skill component
+- [ ] Real copy from references/sample-content.md
+- [ ] One frame per required state, named "screen / state"
+- [ ] End scrolling screens with the "End of the section" footer
+- [ ] Wire prototype transitions from references/figma.md#prototype-connections if asked
+- [ ] Run the Figma audit below; list library gaps and "no style" colours in the handoff
+```
+
+---
+
+## Build an HTML prototype
+
+Use [references/prototype.md](references/prototype.md) and [references/sample-content.md](references/sample-content.md).
+
+```
+Task Progress:
+- [ ] Paste the token block from references/prototype.md unchanged
+- [ ] Pick the screen recipe in references/layout.md
+- [ ] Build with --ikh-* variables and .ikh-* classes only; no raw hex
+- [ ] Add the state switcher: default, loading, empty, offline, error
+- [ ] Copy from references/sample-content.md; test a long Malay string
+- [ ] Check at 390, 768, 1024 and 1440
+- [ ] Run the prototype checklist in references/prototype.md
+```
+
+---
+
+## Figma audit
+
+Run on a frame or a page when asked to audit Figma work. Read-only: report, don't fix, unless the user asks.
+
+```
+Figma Audit Progress:
+- [ ] Fills and strokes linked to colour styles (raw hex only for the "no style" list)
+- [ ] Text uses the 11 library text styles; no local text styles
+- [ ] Padding and gap bound to Spacing/space{N}; no 10px
+- [ ] Every container uses auto-layout
+- [ ] Components are library instances; none detached
+- [ ] No legacy variants (old*, [OLD] …, old_teal, old_gold)
+- [ ] Button, card, notice, dialog and sheet radius 12; text field 4
+- [ ] One primary button per frame, Primary Teal
+- [ ] A frame for each required state, named "screen / state"
+- [ ] Layers named with skill names, not "Frame 123"
+- [ ] No lorem ipsum
+- [ ] No Figma links, file keys or node IDs pasted into the repo
+```
+
+Report with the same labels as the UI audit: **Critical**, **Legacy**, **Suggestion**. Name each layer by its path in the frame, never by node ID.
 
 ---
 
