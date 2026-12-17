@@ -45,6 +45,7 @@ No app codebase is required. See [Installation](#installation) for copy-paste se
 | [references/layout.md](references/layout.md) | Screen anatomy, screen recipes, web grid, asset sizes |
 | [references/illustrations.md](references/illustrations.md) | Flat scene illustration style, palette, motifs, and prompt so new category art stays consistent |
 | [references/legacy-migration.md](references/legacy-migration.md) | Legacy → IDS map and open items with defaults |
+| [references/sample-content.md](references/sample-content.md) | Realistic English and Malay copy for mockups and prototypes |
 
 ### Platform guides
 
@@ -53,6 +54,7 @@ No app codebase is required. See [Installation](#installation) for copy-paste se
 | Mobile app | Flutter | [references/flutter.md](references/flutter.md) |
 | Web | Next.js + Tailwind v4 | [references/nextjs.md](references/nextjs.md) |
 | Figma design | Figma MCP server | [references/figma.md](references/figma.md) |
+| HTML prototype / artifact | Plain HTML + CSS | [references/prototype.md](references/prototype.md) |
 
 ### Components
 
@@ -85,6 +87,7 @@ No app codebase is required. See [Installation](#installation) for copy-paste se
 | Doc | Description |
 |-----|-------------|
 | [examples/implementations.md](examples/implementations.md) | Before/after token mapping for common components |
+| [examples/eval-prompts.md](examples/eval-prompts.md) | Test prompts and pass checks to run after changing the skill |
 
 ---
 
@@ -319,7 +322,9 @@ Run it from your local clone of this repo; repeat with `~/.cursor/skills` or `~/
 
 ### Prototypes (optional)
 
-HTML zakat prototypes are **not** part of the skill install. They live on the separate `prototypes` branch:
+To build a new prototype, ask the agent to use [references/prototype.md](references/prototype.md): it has a copy-paste token block, helper classes and a state switcher.
+
+The older HTML zakat prototypes are **not** part of the skill install. They live on the separate `prototypes` branch:
 
 ```bash
 git clone -b prototypes https://github.com/shahrulestar/ikhlas.git ikhlas-prototypes
@@ -329,7 +334,7 @@ git clone -b prototypes https://github.com/shahrulestar/ikhlas.git ikhlas-protot
 cd ikhlas-prototypes/prototypes && python3 -m http.server 8765
 ```
 
-Use prototypes for visual reference only — implement screens from `references/` and `playbook.md`.
+Use them for visual reference only — implement screens from `references/` and `playbook.md`. Their hand-copied `:root` blocks should be replaced with the one in `references/prototype.md` when next edited.
 
 ---
 
@@ -452,6 +457,9 @@ See [references/nextjs.md](references/nextjs.md) for CSS vars, Tailwind v4 `@the
 | Implement a screen | [playbook.md](playbook.md) |
 | UI consistency audit | [playbook.md](playbook.md) |
 | Refresh tokens | [playbook.md](playbook.md) |
+| Design a screen in Figma | [playbook.md](playbook.md#design-a-screen-in-figma) |
+| Build an HTML prototype | [playbook.md](playbook.md#build-an-html-prototype) |
+| Audit a Figma frame | [playbook.md](playbook.md#figma-audit) |
 | Brand / UX rules | [design.md](design.md) |
 
 ---
@@ -465,7 +473,8 @@ ikhlas/
 ├── design.md                 ← Brand principles, do/don't, accessibility
 ├── playbook.md               ← Implement screen, UI audit, token refresh
 ├── examples/
-│   └── implementations.md    ← Before/after design → code samples
+│   ├── implementations.md    ← Before/after design → code samples
+│   └── eval-prompts.md       ← Test prompts to run after skill changes
 └── references/
     ├── tokens.md             ← Master token index (Flutter + Next.js)
     ├── colors.md             ← Full color palette, notice sets, deprecated values
@@ -478,6 +487,8 @@ ikhlas/
     ├── flutter.md            ← ThemeExtension, spacing, widgets
     ├── nextjs.md             ← CSS vars, Tailwind v4 @theme, fonts
     ├── figma.md              ← Figma library map, build rules, library gaps
+    ├── prototype.md          ← HTML prototype token block and helper classes
+    ├── sample-content.md     ← Realistic English / Malay sample copy
     ├── components/
     │   ├── buttons.md
     │   ├── cards.md
